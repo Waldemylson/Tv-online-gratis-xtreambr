@@ -3,62 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <title>Canais Adultos - XTREAMBR TV</title>
   <style>
-    body { 
-      background:#000; 
-      color:#0f0; 
-      font-family:Arial, sans-serif; 
-      text-align:center; 
-      padding:20px; 
-      margin:0; 
+    body {
+      background:#000;
+      color:#0f0;
+      font-family:Arial, sans-serif;
+      text-align:center;
+      padding:20px;
+      margin:0;
     }
-    h1 { 
-      color:#ff0; 
-      margin-bottom: 30px;
+    h1 { color:#ff0; margin-bottom:30px; }
+    p { margin:18px 0; font-size:1.45em; }
+    a { color:#0f0; text-decoration:none; cursor:pointer; }
+    a:hover { color:#ff0; text-decoration:underline; }
+    #player-container {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:#000;
+      z-index:9999;
     }
-    p { 
-      margin: 18px 0; 
-      font-size: 1.45em;
+    video { width:100%; height:100%; background:#000; }
+    #status-player {
+      position:absolute;
+      top:15px;
+      left:15px;
+      z-index:10;
+      background:rgba(0,0,0,0.75);
+      color:#ff0;
+      padding:8px 14px;
+      border-radius:6px;
+      font-size:14px;
     }
-    a { 
-      color:#0f0; 
-      text-decoration:none; 
+    button.fechar {
+      position:absolute;
+      top:15px;
+      right:15px;
+      z-index:10;
+      padding:10px 20px;
+      background:#222;
+      color:#fff;
+      border:2px solid #555;
+      font-size:16px;
       cursor:pointer;
+      border-radius:8px;
     }
-    a:hover { 
-      color:#ff0; 
-      text-decoration:underline; 
-    }
-    #player-container { 
-      display:none; 
-      position:fixed; 
-      inset:0; 
-      background:#000; 
-      z-index:9999; 
-    }
-    video { 
-      width:100%; 
-      height:100%; 
-      background:#000; 
-    }
-    button.fechar { 
-      position:absolute; 
-      top:15px; 
-      right:15px; 
-      z-index:10; 
-      padding:10px 20px; 
-      background:#222; 
-      color:#fff; 
-      border:2px solid #555; 
-      font-size:16px; 
-      cursor:pointer; 
-      border-radius:8px; 
-    }
-    .controles {
-      margin-top: 50px;
-    }
+    .controles { margin-top:50px; }
     button.voltar {
       padding:12px 26px;
       font-size:16px;
@@ -67,7 +58,7 @@
       border:none;
       border-radius:6px;
       cursor:pointer;
-      margin: 0 10px;
+      margin:0 10px;
     }
     button.home {
       padding:12px 26px;
@@ -86,259 +77,99 @@
 <p style="color:#ff0; font-size:1.2em;">Clique no nome do canal para assistir</p>
 
 <div id="lista-canais">
-<!-- 台湾频道 -->
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.ts')">惊艳</a></p>
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/86.ts')">潘朵啦</a></p>
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/87.ts')">彩虹</a></p>
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/88.ts')">松1</a></p>
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/89.ts')">松2</a></p>
-<p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/90.ts')">松3</a></p>
-<!-- RussTV - 成人专区 -->
-  <p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94951/hls/pl.m3u8')">松24</a></p>
-  <p><a onclick="abrir('https://gist.githubusercontent.com/robsoncustodio/c5b3c65c7ffddc8f08269dc83b657b77/raw/c5fc097e0c707c161ffd32fb1d3f21a9be90b1ca/minhalista.m3u')">松1</a></p>
-<p><a onclick="abrir('http://ott.server-iptv.live/706/manifest.m3u8?token=S76379DB41')">松2</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/91663/hls/pl.m3u8')">松3</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94956/hls/pl.m3u8')">松4</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94956/hls/pl.m3u8')">松5</a></p>
-<p><a onclick="abrir('http://158.172.217.18:8000/play/a0nd/index.m3u8')">松6</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96297/hls/pl.m3u8')">松7</a></p>
-<p><a onclick="abrir('http://59ec5453559f0.streamlock.net:1935/Miamitv/smil:WEB4141/chuklist.m3u8')">松8</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96295/hls/pl.m3u8')">松9</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96460/hls/pl.m3u8')">松10</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/95793/hls/pl.m3u8')">松11</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/93583/hls/pl.m3u8')">松12</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96295/hls/pl.m3u8')">松13</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97437/hls/pl.m3u8')">松14</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/93729/hls/pl.m3u8')">松15</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96460/hls/pl.m3u8')">松16</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96413/hls/pl.m3u8')">松17</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96388/hls/pl.m3u8')">松18</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97437/hls/pl.m3u8')">松19</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/95842/hls/pl.m3u8')">松20</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97493/hls/pl.m3u8')">松21</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97523/hls/pl.m3u8')">松22</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/95836/hls/pl.m3u8')">松23</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/bUShkiseRm/434exeg2tikzusx3dukea343')">EXTASY 4k</a></p>
-
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/cHInGolanp/434exeg2tikzusx3dukea343')">HUSTLER</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/TIOnerAsTA/434exeg2tikzusx3dukea343')">CHARM</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/52TtpDd45K/434exeg2tikzusx3dukea343')">PENTHOUSEREALITY</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/mPlafenrYp/434exeg2tikzusx3dukea343')">NOITE FLOR</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/aGiDatERMa/434exeg2tikzusx3dukea343')">BABES</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/fU36p77FmV/434exeg2tikzusx3dukea343')">BLUE HUSTLER</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/rVATioNMAN/434exeg2tikzusx3dukea343')">REDLIGHT</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/90254/hls/pl.m3u8')">REDLIGHT 1</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/ayetHEworI/434exeg2tikzusx3dukea343')">PENTHOUSE GOLD</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/95026/hls/pl.m3u8')">PENTHOUSE GOLD 1</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6259/index.m3u8')">TRANS ANGEL</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6258/index.m3u8')">TEENY 4 K</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/HerVAdesTO/434exeg2tikzusx3dukea343')">EXXXOTICA</a></p>
-<p><a onclick="abrir('http://gohyperspeed.com/live/bbbfudfm/bqEPNDeMWrxh/400392339.m3u8')">EROLUX COSPLEY</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/47354/hls/pl.m3u8')">PENTHOUSEREALITY</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/rVATioNMAN/434exeg2tikzusx3dukea343')">VIVID</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/rVATioNMAN/434exeg2tikzusx3dukea343')">VIVID</a></p>
-<p><a onclick="abrir('http://185.63.254.139:8000/play/adult-erotic-7/index.m3u8')">Adult Erotic 7</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97242/hls/pl.m3u8')">Eurolux Red</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96297/hls/pl.m3u8')">Erolux Fake Taxy</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97159/hls/pl.m3u8')">EroLuxe Publicagent</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97184/hls/pl.m3u8')">EroLuxe POV</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97495/hls/pl.m3u8')">EroLuxe Parody</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/97523/hls/pl.m3u8')">EroLuxe Schoolgirl</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/96952/hls/pl.m3u8')">EroLuxe Cuckold</a></p>
-<p><a onclick="abrir('http://ott.server-iptv.live/712/manifest.m3u8?token=S76379DB41')">Sextury</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94185/hls/pl.m3u8')">Eurolux Cinema</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/47722/hls/pl.m3u8')">Redlips</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/23879/hls/pl.m3u8')">Barely Legal</a></p>
-<p><a onclick="abrir('http://ronaldo.tvfor.pro/XIoNGerGEN/434exeg2tikzusx3dukea343')">Capetinhas</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/94683/hls/pl.m3u8')">Eurolux Hentai</a></p>
-<p><a onclick="abrir('http://rr3.tvdosug.net/~201c530646afaf2b318ce39031c622e319c/54375/hls/pl.m3u8')">Private</a></p>
-<p><a onclick="abrir('http://5.57.74.130:8000/play/a0df/index.m3u8')">Hustler Classic</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6165/index.m3u8
-')">Sexart</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6165/index.m3u8
-')">xxx</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6168/index.m3u8
-')">Analized</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6173/index.m3u8
-')">Bang bros</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6172/index.m3u8
-')">Babes1</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6174/index.m3u8
-')">Bang</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6178/index.m3u8
-')">Blacked.com</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6182/index.m3u8
-')">Brazzers</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6183/index.m3u8
-')">Brazzers1</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6185/index.m3u8
-')">Cherry pinps</a></p>
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6186/index.m3u8
-')">Club17</a></p>
-  { nome: "AMC FHD", url: "http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6166/index.m3u8" },
-
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6186/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6187/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6188/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6189/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6190/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6191/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6192/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6193/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6194/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6195/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6196/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6197/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6198/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6199/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6200/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6201/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6202/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6203/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6204/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6205/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6206/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6207/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6208/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6209/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6210/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6211/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6212/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6213/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6214/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6215/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6216/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6217/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6218/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6219/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6220/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6221/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6222/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6223/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6224/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6225/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6226/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6227/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6228/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6229/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6230/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6231/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6232/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6233/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6234/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6235/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6236/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6237/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6238/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6239/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6240/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6241/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6242/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6243/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6244/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6245/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6246/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6247/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6248/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6249/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6250/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6251/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6252/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6253/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6254/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6255/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6256/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6257/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6258/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6259/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6260/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6261/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6262/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6263/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6264/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6265/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6266/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6267/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6268/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6269/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6270/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6271/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6272/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6273/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6274/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6275/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6276/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6277/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6278/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6279/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6280/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6281/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6282/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6283/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6284/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6285/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6286/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6287/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6288/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6289/index.m3u8')">Club17</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6290/index.m3u8')">Erotic2</a></p>
-<p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6166/index.m3u8')">Adult Time</a></p>
-
-
-
-
-
+  <!-- Exemplo com .m3u8 e .ts -->
+  <p><a onclick="abrir('http://15.204.105.50:25461/live/G2s9zK2n9m/xDtwVfWM8T/85.ts')">惊艳</a></p>
+  <p><a onclick="abrir('http://4ee19c42.ucomist.net/iptv/BFN2TC2TPZUNRNFX4NYPGT3F/6186/index.m3u8')">Club17</a></p>
 </div>
-  
+
 <div id="player-container">
+  <div id="status-player">Carregando...</div>
   <button class="fechar" onclick="fecharPlayer()">FECHAR ✖</button>
-  <video id="videoPlayer" controls autoplay></video>
+  <video id="videoPlayer" controls autoplay playsinline></video>
 </div>
 
 <div class="controles">
   <button class="voltar" onclick="history.back()">🔙 Voltar</button>
-  <a href="index.html">
-    <button class="home">🏠 Home</button>
-  </a>
+  <a href="index.html"><button class="home">🏠 Home</button></a>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.min.js"></script>
 
 <script>
 const videoPlayer = document.getElementById('videoPlayer');
 const playerContainer = document.getElementById('player-container');
+const statusPlayer = document.getElementById('status-player');
+
+let hlsInstance = null;
+let mpegtsPlayer = null;
+
+function destruirPlayers() {
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+  if (mpegtsPlayer) {
+    mpegtsPlayer.unload();
+    mpegtsPlayer.detachMediaElement();
+    mpegtsPlayer.destroy();
+    mpegtsPlayer = null;
+  }
+  videoPlayer.removeAttribute('src');
+  videoPlayer.load();
+}
 
 function abrir(url) {
+  destruirPlayers();
   playerContainer.style.display = 'block';
-  
+  statusPlayer.textContent = 'Conectando ao stream...';
+
+  const limpo = url.trim();
+  const isTs = limpo.toLowerCase().includes('.ts');
+  const isM3u8 = limpo.toLowerCase().includes('.m3u8');
+
+  if (isTs && window.mpegts && mpegts.isSupported()) {
+    mpegtsPlayer = mpegts.createPlayer({
+      type: 'mpegts',
+      isLive: true,
+      url: limpo
+    });
+    mpegtsPlayer.attachMediaElement(videoPlayer);
+    mpegtsPlayer.load();
+    mpegtsPlayer.play().catch(() => {});
+    statusPlayer.textContent = 'Reproduzindo TS...';
+    return;
+  }
+
+  if ((isM3u8 || !isTs) && window.Hls && Hls.isSupported()) {
+    hlsInstance = new Hls({ enableWorker: true });
+    hlsInstance.loadSource(limpo);
+    hlsInstance.attachMedia(videoPlayer);
+    hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+      statusPlayer.textContent = 'Reproduzindo HLS...';
+      videoPlayer.play().catch(() => {});
+    });
+    hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+      if (data.fatal) {
+        statusPlayer.textContent = 'Falha ao carregar stream (CORS, bloqueio HTTPS ou link offline).';
+      }
+    });
+    return;
+  }
+
   if (videoPlayer.canPlayType('application/vnd.apple.mpegurl')) {
-    videoPlayer.src = url;
+    videoPlayer.src = limpo;
     videoPlayer.play().catch(() => {});
-  } 
-  else if (Hls.isSupported()) {
-    var hls = new Hls();
-    hls.loadSource(url);
-    hls.attachMedia(videoPlayer);
+    statusPlayer.textContent = 'Reproduzindo nativo...';
+  } else {
+    videoPlayer.src = limpo;
     videoPlayer.play().catch(() => {});
-  } 
-  else {
-    videoPlayer.src = url;
-    videoPlayer.play().catch(() => {});
+    statusPlayer.textContent = 'Tentando reprodução direta...';
   }
 }
 
 function fecharPlayer() {
-  videoPlayer.pause();
-  videoPlayer.src = '';
+  destruirPlayers();
   playerContainer.style.display = 'none';
 }
 </script>
